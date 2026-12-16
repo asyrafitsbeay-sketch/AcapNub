@@ -1,0 +1,31 @@
+PENDEKAR FOURIER
+================
+
+Extract the whole ZIP before opening the game.
+
+PLAY SOLO
+Open index.html in a modern browser. No installation or internet needed.
+Select SENTUH UNTUK MULA, choose an opponent, then BERTARUNG SOLO.
+Select English on the title screen if you prefer.
+Solo records stay in this browser when local storage is available.
+
+PLAY ONLINE WITH FRIENDS
+Open Play-Online.html with an internet connection.
+This opens the existing public game with its global leaderboard.
+Choose Play Together > Room > Create Room and share the code or QR.
+
+RUN YOUR OWN SERVER
+Only hosting your own copy requires Node.js. Use Node.js 24.
+Download it from https://nodejs.org/ if needed. No npm install required.
+
+Windows       Double-click Start-Windows.cmd
+macOS/Linux   Open a terminal here and run sh start.sh
+Any system    Run node start.mjs and open the printed Game URL
+
+To host on a trusted private Wi-Fi network, run node start.mjs --lan
+and open the printed address on all devices, including the host.
+Keep the terminal open. Press Ctrl+C to stop.
+
+Your server creates its own database. It starts with an empty leaderboard.
+See README.md for storage, backups and testing. See PANDUAN.md for Malay
+instructions, GitHub Pages and optional deployment.
