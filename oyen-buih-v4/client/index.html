@@ -1,0 +1,73 @@
+<!doctype html><html lang="ms"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0088bb"><title>Oyen &amp; Buih • Splash Legends • V4 • Ocean League</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="game.css">
+<link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 32 32"><path d="M6 6Q6 1 11 4L27 13Q31 16 27 19L11 28Q6 31 6 26Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="audio" viewBox="0 0 32 32"><path d="M4 12H10L16 6V26L10 20H4Z" fill="currentColor"/><path d="M21 11Q26 16 21 21M25 7Q34 16 25 25"/></symbol>
+<symbol id="off" viewBox="0 0 32 32"><path d="M4 12H10L16 6V26L10 20H4Z" fill="currentColor"/><path d="M22 13L28 19M28 13L22 19"/></symbol>
+<symbol id="wide" viewBox="0 0 32 32"><path d="M5 12V5H12M20 5H27V12M27 20V27H20M12 27H5V20"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><path d="M10.5 7V25M21.5 7V25" stroke-width="7"/></symbol>
+<symbol id="close" viewBox="0 0 32 32"><path d="M7 7L25 25M25 7L7 25" stroke-width="5"/></symbol>
+<symbol id="guide" viewBox="0 0 32 32"><path d="M3 8Q9 5 16 9Q23 5 29 8V25Q23 22 16 26Q9 22 3 25ZM16 9V26M7 13L11 13.5M21 13.5L25 13M7 18L11 18.5M21 18.5L25 18"/></symbol>
+<symbol id="jump" viewBox="0 0 32 32"><path d="M3 25Q6 10 16 9Q24 9 28 17M2 28Q5 26 9 28T16 28T23 28T30 28"/><path d="M23 18L29 19L30 13"/></symbol>
+<symbol id="bolt" viewBox="0 0 32 32"><path d="M16 2L5 18H15L12 30L27 13H17L22 2Z" fill="currentColor"/></symbol>
+<symbol id="flag" viewBox="0 0 32 32"><path d="M5 28V5Q10 2 16 5T28 5V21Q23 24 16 21T5 21"/><path d="M5 5H12V13H5ZM12 13H20V21H12ZM20 6H27V14H20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="timer" viewBox="0 0 32 32"><circle cx="16" cy="18" r="11"/><path d="M16 18V12M12 3H20M16 3V7M25 5L28 8"/></symbol>
+<symbol id="paw" viewBox="0 0 32 32"><g fill="currentColor" stroke="none"><ellipse cx="5" cy="14" rx="3.7" ry="5" transform="rotate(-20 5 14)"/><ellipse cx="12" cy="7" rx="3.8" ry="5"/><ellipse cx="21" cy="7" rx="3.8" ry="5"/><ellipse cx="28" cy="14" rx="3.7" ry="5" transform="rotate(20 28 14)"/><path d="M16 14C11 14 3 24 7 28C10 31 12 28 16 28C21 28 23 31 26 28C30 24 22 14 16 14"/></g></symbol>
+</defs></svg>
+<main>
+<div id="sea" hidden><div id="sky"></div><canvas id="world" aria-label="Litar Splash Legends"></canvas><canvas id="lite" hidden></canvas><div id="rush"></div></div>
+<section id="menu" aria-label="Oyen dan Buih">
+
+ <div id="air"></div>
+ <div id="spin"></div>
+ <button id="stats">★ <span id="level"></span></button>
+ <button id="cup">🏆 Piala Ombak</button><div id="social"><button id="netplay">Online</button><button id="shop">Skin</button><button id="board">Ranking</button></div><div id="deck">
+ <div class="logo">Oyen <em>&amp;</em> Buih</div>
+ <div class="subtitle">SPLASH LEGENDS · V4</div>
+ <div class="card">
+ <div id="crewName"></div><div id="ability"></div>
+ <div id="roster"></div>
+ <button id="weather" title="Pilih litar"></button>
+ </div></div>
+ <div id="hint">↔ &nbsp; Seret untuk putar</div>
+ <nav>
+  <button class="side" id="pick"><i class="avatar" id="face"></i><span>Pelumba</span></button>
+  <button class="gold" id="start"><svg><use href="#play"/></svg>Mula Lumba</button>
+  <button class="side" id="help"><svg><use href="#guide"/></svg>Cara Main</button>
+ </nav>
+</section>
+<div id="options"><button id="sound" class="round" title="Bunyi" aria-label="Bunyi"><svg><use href="#audio"/></svg></button>
+<button id="full" class="round" title="Skrin penuh" aria-label="Skrin penuh"><svg><use href="#wide"/></svg></button>
+<button id="stop" hidden class="round" title="Jeda" aria-label="Jeda"><svg><use href="#pause"/></svg></button></div>
+<section id="hud" hidden>
+ <div class="stats"><div class="position"><b id="rank">4</b><span id="total">/4</span></div><div class="details"><span><svg><use href="#flag"/></svg><b id="lap">1 / 2</b></span><span><svg><use href="#timer"/></svg><b id="time">00:00.00</b></span></div></div>
+ <div id="road"><div id="fill"></div><div class="goal"></div></div>
+ <div id="racenames"></div><div id="trackMap"><svg viewBox="0 0 164 124"><path id="outline"/><path id="trail"/><g id="pins"></g></svg></div>
+ <div id="message" role="status"></div>
+ <div id="count"><span>Splash Legends</span><strong></strong></div>
+ <div id="hints"><span><kbd>A</kbd> <kbd>D</kbd> Belok</span><span><kbd>W</kbd> Lompat</span><span><kbd>S</kbd> Drift</span><span><kbd>Space</kbd> Turbo</span></div>
+ <div id="drive">
+  <div id="velocity"><b id="speed">0</b> km/j</div>
+  <div class="turns"><button class="touch" id="left" aria-label="Kiri"><i></i></button><button class="touch" id="right" aria-label="Kanan"><i></i></button></div>
+  <div class="actions">
+   <button class="touch" id="drift" aria-label="Drift"><b>DRIFT</b></button>
+   <button class="touch" id="hop" aria-label="Lompat"><svg><use href="#jump"/></svg><span>Lompat</span></button>
+   <button class="touch" id="blast" aria-label="Turbo"><div id="meter"><i></i><i></i><i></i></div><svg><use href="#bolt"/></svg><span>Turbo</span></button>
+  </div>
+ </div>
+</section>
+<div id="shade" hidden>
+ <div id="celebrate"></div><section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+  <button id="dismiss" class="round" aria-label="Tutup"><svg><use href="#close"/></svg></button>
+  <h1 id="heading"></h1>
+  <div id="content"></div>
+ </section>
+</div>
+</main>
+<script type="module" src="main.mjs"></script>
+</body></html>

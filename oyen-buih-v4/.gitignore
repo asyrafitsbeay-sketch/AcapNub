@@ -1,0 +1,5 @@
+dist/
+site.tar.gz
+/index.html
+worker/index.js
+*.sqlite*

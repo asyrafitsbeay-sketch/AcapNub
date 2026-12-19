@@ -1,0 +1,11 @@
+{
+  "name": "oyen-buih-v4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node local.mjs",
+    "test": "node tests.mjs && node online.test.mjs",
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs"
+  }
+}
