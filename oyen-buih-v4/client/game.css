@@ -3,7 +3,7 @@
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 :root{--ink:#043f5a;--edge:clamp(14px,2.4vw,34px);--top:max(env(safe-area-inset-top),clamp(13px,2.6vh,30px));--bottom:max(3.8vh,env(safe-area-inset-bottom));--ring:clamp(44px,4.3vw,64px)}
 html,body,main,#menu,#sea,#sky,#hud,#shade,picture,#world,#lite,#air,#rush{margin:0;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
-body{font:500 18px/1.2 Fred,system-ui,sans-serif;background:#0cadcf;color:var(--ink)}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font:500 18px/1.2 Fred,system-ui,sans-serif;background:#0cadcf;color:var(--ink)}
 [hidden]{display:none!important}.defs{position:absolute;width:0;height:0}
 button{border:0;position:relative;display:inline-flex;justify-content:center;align-items:center;gap:.43em;color:var(--ink);font:700 1.16rem/1 Fred,system-ui,sans-serif;cursor:pointer;border-radius:99px;white-space:nowrap;padding:.82em 1.4em;background:linear-gradient(#fffef2 22%,#fff9e5 72%,#ffe2a0);box-shadow:inset 0 3px white,inset 0 -4px #eab670,0 0 0 4px var(--ink),0 5px 0 4px #00344b,0 9px 13px 2px #00344b54;transition:translate .14s,filter .14s,transform .14s}
 @media(hover:hover){button:hover{translate:0 -3px;filter:brightness(1.06)}}
@@ -27,7 +27,7 @@ nav{position:absolute;bottom:max(7.5vh,calc(var(--bottom) + 8px));z-index:2;disp
 @keyframes pulse{0%,75%,100%{scale:1}83%{scale:1.034}92%{scale:1.009}}
 .side{font-size:clamp(19px,1.83vw,31px);height:2.78em;width:8.45em;padding:0 .69em .1em}
 #pick{padding-left:.42em}
-.avatar,.portrait{display:block;background-image:url(teams.webp);background-size:200% 200%;background-position:var(--pos,0% 0%)}
+.avatar,.portrait{image-rendering:-webkit-optimize-contrast;display:block;background-image:url(teams.webp);background-size:200% 200%;background-position:var(--pos,0% 0%)}
 .avatar{width:1.94em;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px var(--ink)}
 #shade{z-index:10;background:#04335485;backdrop-filter:blur(9px);display:grid;place-items:center;padding:3.2vh 4vw}
 #panel{position:relative;padding:clamp(20px,3.7vh,46px) clamp(18px,3vw,42px);width:min(490px,94vw);max-height:93vh;overflow-y:auto;text-align:center;background:linear-gradient(#fffef3,#fff8e3);border-radius:36px;box-shadow:inset 0 -7px #ffd880,0 0 0 5px var(--ink),0 9px 0 4px #033e53,0 26px 60px #001c305e;animation:pop .2s ease-out;scrollbar-width:none}

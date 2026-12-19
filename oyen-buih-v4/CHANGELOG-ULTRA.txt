@@ -1,0 +1,26 @@
+V4 • Versi Ultra Detail (dibina atas V4 Tajam)
+
+Grafik watak
+- Garisan kartun (toon outline) pada semua pelumba, bintang dan kayu hanyut: siluet lebih tajam dan jelas di telefon.
+- Mata baharu: bahagian putih, iris berwarna ikut watak, anak mata dan dua titik cahaya.
+- Kening, mulut "w", misai untuk Oyen dan Mochi.
+- Ikan lumba-lumba: lubang nafas, jalur belakang, cincin mata.
+- Shader: cahaya hangat menembusi bulu (wrap light) dan kilauan specular kecil yang lebih realistik.
+
+Laut
+- Normal ombak mikro: laluan pantulan matahari sebenar, pantulan langit ikut sudut, bayang lembah ombak.
+- Sel kilauan halus berhampiran kamera dan ombak besar perlahan tambahan.
+- Jejak buih (wake) berbentuk V di belakang setiap pelumba, dengan cincin buih di sekeliling badan.
+- Percikan besar setiap kali mendarat selepas lompat.
+
+Dunia hidup
+- Kawanan burung camar terbang mengepak sayap di depan pemain.
+- Ikan berwarna melompat di tepi litar dengan percikan masuk dan keluar air.
+
+Rasa permainan
+- Kamera condong ketika membelok/drift, menjauh sedikit ketika turbo/panik, dan "hentak" ketika mendarat.
+- Notis "Potong!" setiap kali memotong lawan.
+- Getaran telefon untuk turbo, Mod Panik dan terlanggar kayu (jika peranti menyokong).
+
+Logik lumba (race.mjs) TIDAK diubah: rekod, ranking dan mod online kekal serasi.
+Mod tanpa WebGL (lite) mengabaikan kesan baharu supaya kekal lancar.

@@ -1,0 +1,11 @@
+OYEN & BUIH — SPLASH LEGENDS V4
+
+Ekstrak semua fail dahulu. Buka index.html di sebelah fail ini dengan Chrome untuk main offline.
+
+Untuk multiplayer dan ranking global, buka
+https://oyen-buih-v4.dibawah-naun-2398.chatgpt.site/
+
+Tekan Online, masukkan nama samaran, kemudian pilih Cipta Bilik atau Masuk Bilik.
+Gunakan profil pelayar berasingan untuk setiap pemain. Skin dan syiling disimpan dalam pelayar masing-masing. Versi fail dan laman online mempunyai simpanan berasingan.
+
+Panduan kawalan dan cara menjalankan pelayan sendiri ada dalam README.md.

@@ -1,0 +1,19 @@
+V4 • Versi Tajam & Terperinci
+
+Grafik
+- Resolusi render dinaikkan (bajet piksel ~1.8x, had DPR 2.25) dengan resolusi adaptif automatik
+  supaya kekal lancar pada telefon/PC lemah. Grafik Ringan masih ada di menu Jeda / Rekod.
+- Model pelumba lebih licin: sfera 13x9 -> 22x15, silinder 10 -> 16 sisi, tiub & bintang lebih halus.
+- Shader model baharu: cel-shading dua lapis, cahaya pinggir (rim), pantulan Fresnel, specular lebih tajam.
+- Laut: mesh lebih padat, pantulan langit Fresnel, garisan puncak ombak halus.
+- Percikan/buih: geometri 5x4 -> 8x6, had zarah 600 -> 1200 (percikan tak lagi berkotak).
+
+Perincian dunia
+- Rumah: pintu, tangga, tingkap berkerawang, lampu tergantung.
+- Pokok kelapa: pelepah lebih banyak segmen, buah kelapa, cincin batang.
+- Pulau: bunga dan batu kerikil. Pelampung: jalur + lampu isyarat. Kayu hanyut: cincin kulit kayu.
+
+UI
+- Pemaparan teks/imej lebih tajam (antialiasing fon, geometricPrecision).
+
+Logik lumba (race.mjs) TIDAK diubah, jadi rekod, ranking dan mod online kekal serasi.

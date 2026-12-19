@@ -17,29 +17,69 @@ const shader=new T.ShaderMaterial({
  varying vec3 tint; varying vec3 N; varying vec3 eye;uniform vec3 sun,fog;
  void main(){
  vec3 n=normalize(N), e=normalize(eye);float d=length(eye);
- float a=.65+.35*n.y;
- vec3 lighting=mix(vec3(.28,.39,.65),vec3(.77,.87,1.02),a)*.88+vec3(.68,.56,.39)*max(0.,dot(n,sun));
- float edge=pow(1.-max(0.,dot(e,n)),3.);
- float spec=pow(max(0.,dot(n,normalize(sun+e))),42.);
- vec3 c=tint*lighting+vec3(1.,.91,.74)*spec*.20+vec3(.25,.48,.60)*edge*.45;
- c+=tint*vec3(.21,.26,.27)*max(0.,-n.y);
- c=mix(c,fog,smoothstep(20.,155.,d)*.89);
+ float up=.65+.35*n.y;
+ float lam=max(0.,dot(n,sun));
+ // soft two-band cel ramp keeps the cartoon look but adds form definition
+ float band=smoothstep(.12,.42,lam)*.62+smoothstep(.62,.9,lam)*.38;
+ vec3 amb=mix(vec3(.26,.37,.64),vec3(.78,.88,1.03),up)*.86;
+ vec3 lighting=amb+vec3(.72,.58,.38)*band;
+ float fres=pow(1.-max(0.,dot(e,n)),3.);
+ vec3 h=normalize(sun+e);
+ float spec=pow(max(0.,dot(n,h)),64.)*step(.02,lam);
+ float rim=pow(1.-max(0.,dot(e,n)),2.2)*smoothstep(-.1,.6,dot(n,-sun)+.35);
+ vec3 c=tint*lighting+vec3(1.,.93,.78)*spec*.34+vec3(.25,.52,.66)*fres*.42+vec3(.55,.85,1.)*rim*.16;
+ // bounce light from the water below
+ c+=tint*vec3(.18,.36,.40)*max(0.,-n.y)*1.15;
+ // warm light wrapping through soft fur and plastic for a richer, toy-like finish
+ float wrap=max(0.,dot(n,sun)*.5+.5);
+ c+=tint*vec3(.16,.07,.02)*pow(1.-wrap,2.)*.9;
+ c+=vec3(1.,.97,.9)*pow(max(0.,dot(n,h)),420.)*.55*step(.02,lam);
+ c=mix(c,fog,smoothstep(26.,160.,d)*.88);
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
  }`
 })
+// Inverted-hull toon outline: a darker shade of each vertex colour, slightly
+// thicker with distance so silhouettes stay crisp on small phone screens.
+const inkLine=new T.ShaderMaterial({
+ vertexColors:true,side:T.BackSide,
+ uniforms:{fog:shader.uniforms.fog,width:{value:.022}},
+ vertexShader:`
+ varying vec3 tint;varying float dist;uniform float width;
+ void main(){
+ vec4 mv=modelViewMatrix*vec4(position,1.);
+ vec3 n=normalize(normalMatrix*normal);
+ float w=width*(1.+clamp(-mv.z*.045,0.,2.2));
+ mv.xyz+=n*w;
+ dist=-mv.z;tint=color;
+ gl_Position=projectionMatrix*mv;
+ }`,
+ fragmentShader:`
+ varying vec3 tint;varying float dist;uniform vec3 fog;
+ void main(){
+ vec3 c=tint*vec3(.22,.2,.3)+vec3(.05,.03,.09);
+ c=mix(c,fog,smoothstep(20.,90.,dist)*.9);
+ gl_FragColor=vec4(c,1.);
+ #include <colorspace_fragment>
+ }`
+})
+export function outline(mesh,width=.022){
+ const m=inkLine.clone();m.uniforms.fog=shader.uniforms.fog;m.uniforms.width={value:width}
+ const o=new T.Mesh(mesh.geometry,m);o.userData.fx=true;o.renderOrder=-1
+ mesh.add(o);return mesh
+}
 export function dusk(level){
  shader.uniforms.fog.value.setRGB(.23+.65*level,.71-.23*level,.98-.54*level)
  shader.uniforms.sun.value.set(-.55,.86-.42*level,.52).normalize()
 }
-const sphere=new T.SphereGeometry(1,13,9),loSphere=new T.SphereGeometry(1,8,5),cube=new T.BoxGeometry(),icos=new T.DodecahedronGeometry(1,0)
+const sphere=new T.SphereGeometry(1,22,15),loSphere=new T.SphereGeometry(1,10,7),cube=new T.BoxGeometry(),icos=new T.DodecahedronGeometry(1,0)
 const starShape=new T.Shape()
 for(let j=0;j<10;j++){
  let r=j%2?.55:1,a=PI/2+j*PI/5
  starShape[j?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)
 }
 starShape.closePath()
-const starGeo=new T.ExtrudeGeometry(starShape,{depth:.14,bevelThickness:.13,bevelSize:.075,bevelSegments:2})
+const starGeo=new T.ExtrudeGeometry(starShape,{depth:.14,bevelThickness:.13,bevelSize:.075,bevelSegments:4,curveSegments:6})
 const v=new T.Vector3(),nor=new T.Vector3(),mat=new T.Matrix4(),nm=new T.Matrix3(),q=new T.Quaternion(),sc=new T.Vector3(),euler=new T.Euler(),rgb=new T.Color()
 export class Build{
  constructor(){this.p=[];this.n=[];this.c=[];this.i=[]}
@@ -63,8 +103,8 @@ export class Build{
  low(...a){return this.add(loSphere,...a)}
  rock(...a){return this.add(icos,...a)}
  star(...a){return this.add(starGeo,...a)}
- cyl(col,x,y,z,t,b,h,rx=0,ry=0,rz=0,sides=10){return this.add(new T.CylinderGeometry(t,b,h,sides),col,x,y,z,1,1,1,rx,ry,rz)}
- tube(col,pts,r,segments=12){return this.add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),segments,r,7,false),col,0,0,0)}
+ cyl(col,x,y,z,t,b,h,rx=0,ry=0,rz=0,sides=16){return this.add(new T.CylinderGeometry(t,b,h,sides),col,x,y,z,1,1,1,rx,ry,rz)}
+ tube(col,pts,r,segments=12){return this.add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),segments*2,r,10,false),col,0,0,0)}
  mesh(){
   const g=new T.BufferGeometry()
   for(const [k,list] of [['position',this.p],['normal',this.n],['color',this.c]])g.setAttribute(k,new T.Float32BufferAttribute(list,3))
@@ -97,6 +137,12 @@ export function rider(id,skin=0){
   tailD.o(body,side*.4,0,1.03,.542,.125,.284,-.13,-side*.47,side*.16)
  }
  tailD.o(body,0,0,.4,.345,.295,.665,.14)
+ m.o(0x13244a,0,.98,-.72,.07,.02,.05)
+ m.o(0xffffff,0,.6,-.2,.5,.012,.9).o(deep,0,.73,-.2,.42,.016,.66)
+ for(const side of [-1,1]){
+  m.o(0xffffff,side*.748,.47,-1.23,.125,.17,.15)
+  m.o(ink,side*.86,.6,-1.24,.06,.012,.02,0,0,side*.3)
+ }
  const paw=id===2?0x342534:fur
  const arms=id===2?ink:fur
  // Small life vest, piping, dark stripe, buckle and paw pads.
@@ -162,9 +208,17 @@ export function rider(id,skin=0){
    head.o(0xff8e14,0,-.087,-.58,.27,.117,.217)
   }
  }
+ const iris=[0x1f6fd6,0xd8407a,0x0d8f78,0x7b3fd0][id]
  for(const s of [-1,1]){
-  head.o(ink,s*.27,0,-.554,.088,.108,.051)
+  head.o(0xffffff,s*.27,0,-.548,.1,.12,.05)
+  head.o(ink,s*.27,0,-.556,.088,.108,.051)
+  head.o(iris,s*.27,-.035,-.585,.064,.06,.03)
+  head.o(0x120814,s*.27,-.012,-.596,.04,.05,.024)
   head.o(0xffffff,s*.279,.036,-.598,.029)
+  head.o(0xffffff,s*.252,-.05,-.607,.013)
+  head.o(id===1?0xd9b8a8:ink,s*.27,.17,-.538,.075,.017,.022,0,s*.1,-s*.22)
+  head.o(ink,s*.052,-.205,-.59,.042,.011,.014,0,0,s*.42)
+  if(id<2)for(let j=-1;j<=1;j++)head.box(id?0xd8c3b8:0xfff1dc,s*.52,-.12+j*.05,-.43,.3,.009,.009,0,-s*.38,s*j*.14)
   head.o(pink,s*.409,-.127,-.463,.084,.043,.044,0,-s*.52)
   if(id!==3)head.o(cream,s*.095,-.144,-.552,.149,.121,.076)
  }
@@ -182,7 +236,7 @@ export function rider(id,skin=0){
   }
   if(skin===5||skin===3)for(let j=0;j<9;j++)head.low(accent,.66*Math.cos(j*.698),.96,.66*Math.sin(j*.698),.047)
  }
- const dolphin=m.mesh(),fin=tailD.mesh(),riderBody=bodyKit.mesh(),skull=head.mesh(),fluff=tailKit.mesh()
+ const dolphin=outline(m.mesh(),.03),fin=outline(tailD.mesh(),.028),riderBody=outline(bodyKit.mesh(),.02),skull=outline(head.mesh(),.02),fluff=outline(tailKit.mesh(),.016)
  fin.position.set(0,.075,.994);fluff.position.set(0,-.152,.219)
  skull.position.set(0,.773,-.132)
  const animal=group(riderBody,skull,fluff)

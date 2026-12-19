@@ -108,7 +108,7 @@ export class Lite{
    }
   }
   scene.traverseVisible(o=>{
-   if(!o.isMesh||o===engine.water)return
+   if(!o.isMesh||o===engine.water||o.userData.fx)return
    if(o.isInstancedMesh){
     const spray=o===engine.spray,shadow=o===engine.shade,mat=o.instanceMatrix.array
     for(let j=0;j<o.count;j++){

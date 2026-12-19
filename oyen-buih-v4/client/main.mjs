@@ -136,6 +136,8 @@ function home(){
  close();clearKeys();phase='menu';cup=null;setCourse([0,1,2][read('theme')]||0);$('rush').className='';$('sea').hidden=false;refresh();$('hud').hidden=$('stop').hidden=true;$('menu').hidden=false
  $('full').hidden=!document.fullscreenEnabled;setFace()
 }
+const buzz=ms=>{try{navigator.vibrate?.(ms)}catch{}}
+let lastRank=0,rankAt=0
 function say(s,life=1.07){$('message').textContent=s;toastTime=life;$('message').style.opacity='1'}
 function onEvent(e,b,a){
  if(e==='drift'){say(['','Drift biru!','Drift ungu!','Drift emas!'][a]);jingle([392,525,665,880].slice(0,1+a),.058)}
@@ -150,12 +152,12 @@ function onEvent(e,b,a){
  if(e==='empty')say('Kutip buih bintang dulu',1.02)
  if(e==='lap'){say('Pusingan terakhir!',2);jingle([523,660,784,1046])}
  if(e==='shield'){say('Perisai Boba!');tone(850,160,.26)}
- if(e==='turbo'){say('Turbo!',.81);tone(161,960,.42,.15,0,'triangle')}
- if(e==='panic'){
+ if(e==='turbo'){buzz(35);say('Turbo!',.81);tone(161,960,.42,.15,0,'triangle')}
+ if(e==='panic'){buzz([40,30,40,30,80])
   say(b.id===0?'Miaaaw! Mod Panik!':'Mod Panik!',1.52)
   jingle([523,659,784,1047,1318],.077);tone(250,1020,.31,.2,0,'triangle');tone(1020,278,.4,.16,.31,'triangle')
  }
- if(e==='hit'){tone(147,37,.38,.25,0,'triangle');say('Aduh! Lompat kayu!',1.13)}
+ if(e==='hit'){buzz([60,40,90]);tone(147,37,.38,.25,0,'triangle');say('Aduh! Lompat kayu!',1.13)}
 }
 function setupRoad(){
  $('road').querySelectorAll('.marker').forEach(el=>el.remove())
@@ -168,7 +170,7 @@ async function start(){
  if(phase==='loading')return
  unlock();clearKeys();close();phase='loading';$('start').style.filter='brightness(1.23)'
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
- game=new Race(choice,onEvent,theme);timer=0;countdown=3.2;noteAt=0;beats=0;toastTime=0
+ game=new Race(choice,onEvent,theme);timer=0;lastRank=0;rankAt=0;countdown=3.2;noteAt=0;beats=0;toastTime=0
  $('sea').hidden=false
  await ready
  if(online)onlineSetup();else dress()
@@ -289,6 +291,11 @@ function frame(t){
   const n=Math.max(1,Math.ceil(dt*90)),input=controls()
   if(online)onlineStep(t,dt);else for(let j=0;j<n&&!game.done;j++)game.step(dt/n,input,keys.has('KeyS')||keys.has('ArrowDown')||arrows.has('drift'))
   music()
+  if(game.time>2&&lastRank&&game.rank!==lastRank&&timer-rankAt>1.2){
+   if(game.rank<lastRank){if(toastTime<=.2)say(game.rank===1?'Potong! Kini di depan!':'Potong! Tempat ke-'+game.rank,.9);tone(700,1180,.16,.11);buzz(20)}
+   rankAt=timer
+  }
+  lastRank=game.rank
  }
  updateHUD()
  view.draw(game,timer,dt)
